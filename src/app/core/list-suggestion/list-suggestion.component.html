@@ -1,0 +1,74 @@
+<h2 class="mb-3">Liste des suggestions</h2>
+<input
+  type="text"
+  placeholder="Rechercher par titre ou catégorie..."
+  [(ngModel)]="searchTerm"
+  class="search-bar"
+/>
+<!-- Main layout: cards on the left, favorites panel on the right (responsive) -->
+<div class="row g-3">
+  <!-- Cards grid -->
+  <div class="col-12 col-lg-8">
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-6" *ngFor="let s of filteredSuggestions" class="suggestion-card">
+        <div class="card h-100 suggestion-card">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ s.title }}</h5>
+            <p class="card-text text-muted mb-2">{{ s.description }}</p>
+
+            <ul class="list-unstyled mt-auto mb-2 small text-muted">
+              <li><strong>Catégorie :</strong> {{ s.category }}</li>
+              <li><strong>Date :</strong> {{ s.date | date:'yyyy-MM-dd' }}</li>
+              <li>
+                <strong>Status :</strong>
+                <span class="badge" [ngClass]="{
+                  'bg-success': s.status === 'acceptee',
+                  'bg-danger': s.status === 'refusee',
+                  'bg-secondary': s.status === 'en_attente'
+                }">{{ s.status }}</span>
+              </li>
+            </ul>
+
+            <div class="mt-3 d-flex justify-content-between align-items-center">
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary">Voir</button>
+                <button class="btn btn-sm btn-outline-secondary">Partager</button>
+              </div>
+
+              <div *ngIf="s.status !== 'refusee'" class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-success" (click)="like(s)">👍 {{ s.likes }}</button>
+                <button class="btn btn-sm btn-warning" (click)="addToFavorites(s)">⭐ Favoris</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites panel -->
+  <div class="col-12 col-lg-4">
+    <div class="card favorite-panel h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">⭐ Suggestions favorites</h5>
+        <span class="badge bg-primary">{{ favorites.length }}</span>
+      </div>
+
+      <div class="card-body">
+        <div *ngIf="favorites.length === 0" class="text-muted small mb-0">
+          Aucun favori pour le moment.
+        </div>
+
+        <ul class="list-group mt-2">
+          <li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let f of favorites">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">{{ f.title }}</div>
+              <div class="small text-muted">{{ f.category }} — {{ f.date | date:'yyyy-MM-dd' }}</div>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" (click)="removeFromFavorites(f)" aria-label="Remove from favorites">✖</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

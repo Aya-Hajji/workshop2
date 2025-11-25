@@ -1,0 +1,42 @@
+/* Small visual improvements for suggestion cards */
+.suggestion-card {
+	border: 1px solid rgba(0,0,0,0.06);
+	border-radius: 8px;
+	transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.suggestion-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+.suggestion-card .card-title {
+	font-weight: 600;
+	font-size: 1.05rem;
+}
+
+.suggestion-card .card-text {
+	min-height: 3em; /* keep cards similar height */
+}
+
+/* Favorites panel */
+.favorite-panel {
+	border-left: 4px solid var(--bs-primary, #0d6efd);
+}
+
+.favorite-panel .card-body {
+	max-height: 56vh;
+	overflow-y: auto;
+}
+
+.favorite-panel .list-group-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+/* Ensure buttons and small UI look neat on small screens */
+@media (max-width: 767px) {
+	.suggestion-card .card-text { min-height: unset; }
+	.favorite-panel .card-body { max-height: none; }
+}
+
